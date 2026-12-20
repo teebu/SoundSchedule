@@ -4,7 +4,7 @@
 schedule. Written in AutoHotkey, it stores its rules in an INI file beside the
 script.
 
-![Volume Concierge showing two scheduled volume rules](image.png)
+![Volume Concierge showing two scheduled volume rules](docs/volume-concierge.png)
 
 ## 🧰 Requirements
 
