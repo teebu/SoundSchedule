@@ -4,7 +4,7 @@
 schedule. Written in AutoHotkey, it stores its rules in an INI file beside the
 script.
 
-![SoundSchedule showing two scheduled volume rules](image.png)
+![SoundSchedule showing two scheduled volume rules](docs/sound-schedule.png)
 
 ## 🧰 Requirements
 
