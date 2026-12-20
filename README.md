@@ -19,16 +19,9 @@ This script uses AutoHotkey v1 syntax and does not require external libraries.
 ## 🏗️ Build
 
 GitHub Actions builds a 64-bit Windows executable with AutoHotkey v1.1.37.02
-when changes reach `main` and when a `v*` version tag is pushed. Pull request
-updates do not trigger builds. Download
-`SoundSchedule-windows-x64` from the workflow run's **Artifacts** section.
-Push a version tag such as `v1.0.0` to create a GitHub Release with the EXE
-attached:
-
-```shell
-git tag v1.0.0
-git push origin v1.0.0
-```
+after a pull request is merged into `main`. Each merge creates the next patch
+version and publishes a GitHub Release with the EXE attached. Pull request
+updates do not trigger builds.
 
 ## 🚀 Run
 
