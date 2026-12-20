@@ -19,9 +19,9 @@ This script uses AutoHotkey v1 syntax and does not require external libraries.
 ## 🏗️ Build
 
 GitHub Actions builds a 64-bit Windows executable with AutoHotkey v1.1.37.02
-after a pull request is merged into `main`. Each merge creates the next patch
-version and publishes a GitHub Release with the EXE attached. Pull request
-updates do not trigger builds.
+on every push to `main`, including merged pull requests. After a successful
+build, it creates the next patch version and publishes a GitHub Release with
+the EXE attached. Pull request branch updates do not trigger builds.
 
 ## 🚀 Run
 
