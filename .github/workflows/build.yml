@@ -4,8 +4,6 @@ on:
   push:
     branches:
       - main
-    tags:
-      - 'v*'
 
 permissions:
   contents: read
@@ -40,21 +38,70 @@ jobs:
           retention-days: 14
 
   release:
-    if: startsWith(github.ref, 'refs/tags/v')
     needs: build
     runs-on: ubuntu-latest
     permissions:
       contents: write
     steps:
+      - name: Check out full history and tags
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+          persist-credentials: true
+
       - name: Download executable
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
         with:
           name: VolumeConcierge-windows-x64
           path: dist
 
+      - name: Create the next patch tag
+        id: tag
+        shell: bash
+        run: |
+          set -euo pipefail
+          stable_tag_pattern='^v[0-9]+\.[0-9]+\.[0-9]+$'
+          next_tag=''
+          tag_ready=false
+
+          for attempt in {1..10}; do
+            git fetch --tags --force origin
+
+            existing_tag="$(git tag --points-at "$GITHUB_SHA" | grep -E "$stable_tag_pattern" | sort -V | tail -n 1 || true)"
+            if [[ -n "$existing_tag" ]]; then
+              next_tag="$existing_tag"
+              tag_ready=true
+              break
+            fi
+
+            latest_tag="$(git tag --list 'v*' --sort=-version:refname | grep -E "$stable_tag_pattern" | head -n 1 || true)"
+            if [[ -z "$latest_tag" ]]; then
+              next_tag='v1.0.0'
+            else
+              IFS=. read -r major minor patch <<< "${latest_tag#v}"
+              next_tag="v${major}.${minor}.$((patch + 1))"
+            fi
+
+            if git tag -a "$next_tag" -m "Release $next_tag" "$GITHUB_SHA"; then
+              if git push origin "refs/tags/$next_tag"; then
+                tag_ready=true
+                break
+              fi
+              git tag -d "$next_tag" >/dev/null
+            fi
+            sleep "$attempt"
+          done
+
+          if [[ "$tag_ready" != true ]]; then
+            echo "Unable to create a release tag after 10 attempts." >&2
+            exit 1
+          fi
+          echo "tag=$next_tag" >> "$GITHUB_OUTPUT"
+
       - name: Create GitHub Release
         uses: softprops/action-gh-release@b8fc24e13ab96efed5a0dd7ec0e96411a26065e3
         with:
+          tag_name: ${{ steps.tag.outputs.tag }}
           files: dist/VolumeConcierge.exe
           fail_on_unmatched_files: true
           generate_release_notes: true
