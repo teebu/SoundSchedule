@@ -2,8 +2,10 @@ name: Build Windows executable
 
 on:
   push:
-  pull_request:
-  workflow_dispatch:
+    branches:
+      - main
+    tags:
+      - 'v*'
 
 permissions:
   contents: read
