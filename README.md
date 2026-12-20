@@ -1,17 +1,17 @@
-# Volume Concierge
+# 🔊 Volume Concierge
 
-Volume Concierge is a lightweight Windows utility that automatically adjusts
-system volume on a schedule. It is written in AutoHotkey and stores its rules
-in an INI file beside the script.
+✨ A lightweight Windows utility that automatically adjusts system volume on a
+schedule. Written in AutoHotkey, it stores its rules in an INI file beside the
+script.
 
-## Requirements
+## 🧰 Requirements
 
 - Windows
 - [AutoHotkey v1.1.33](https://www.autohotkey.com/) or later in the v1 series
 
 This script uses AutoHotkey v1 syntax and does not require external libraries.
 
-## Run
+## 🚀 Run
 
 1. Install AutoHotkey v1.1.33 or later.
 2. Run `VolumeConcierge.ahk`.
@@ -22,7 +22,7 @@ The application starts with two example rules if no settings file exists.
 Rules are saved to `VolumeConcierge.ini` in the same folder as the script.
 Keep that file beside the script so saved schedules are loaded on the next run.
 
-## Using the application
+## 🎛️ Using the application
 
 - Enable or disable a rule with its checkbox.
 - Choose **Every Day**, **Weekdays**, **Weekends**, or a specific day.
@@ -35,7 +35,7 @@ Keep that file beside the script so saved schedules are loaded on the next run.
 - Press **Ctrl+Alt+V** to show the window.
 - Choose **Exit** from the tray menu to quit.
 
-## Configuration
+## ⚙️ Configuration
 
 `VolumeConcierge.ini` is managed by the application and records each rule's
 enabled state, day, time, volume, and last-applied date. You can delete the
