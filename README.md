@@ -8,8 +8,11 @@ script.
 
 ## 🧰 Requirements
 
-- Windows
+- Windows (64-bit for the packaged executable)
+- No separate AutoHotkey installation is needed to run `VolumeConcierge.exe`;
+  it includes the AutoHotkey runtime.
 - [AutoHotkey v1.1.33](https://www.autohotkey.com/) or later in the v1 series
+  is needed only if you run the `.ahk` source directly.
 
 This script uses AutoHotkey v1 syntax and does not require external libraries.
 
@@ -28,14 +31,17 @@ git push origin v1.0.0
 
 ## 🚀 Run
 
-1. Install AutoHotkey v1.1.33 or later.
-2. Run `VolumeConcierge.ahk`.
+1. Download [`VolumeConcierge.exe` from the latest release](https://github.com/teebu/Volume-Concierge/releases/latest)
+   and run it. No AutoHotkey installation is required.
+2. To run the source instead, install AutoHotkey v1.1.33 or later and run
+   `VolumeConcierge.ahk`.
 3. Use **Add New Volume Rule** to add a schedule, then choose its day, time,
    and target volume.
 
 The application starts with two example rules if no settings file exists.
-Rules are saved to `VolumeConcierge.ini` in the same folder as the script.
-Keep that file beside the script so saved schedules are loaded on the next run.
+Rules are saved to `VolumeConcierge.ini` in the same folder as the program.
+Keep that file beside the script or executable so saved schedules are loaded
+on the next run.
 
 ## 🎛️ Using the application
 
