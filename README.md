@@ -57,3 +57,7 @@ Keep that file beside the script so saved schedules are loaded on the next run.
 `VolumeConcierge.ini` is managed by the application and records each rule's
 own enabled state (`1` or `0`), day, time, volume, and last-applied date. You
 can delete the file to restore the example rules on the next launch.
+
+## 📄 License
+
+This project is licensed under the [MIT License](LICENSE).
