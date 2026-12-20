@@ -19,7 +19,8 @@ This script uses AutoHotkey v1 syntax and does not require external libraries.
 ## 🏗️ Build
 
 GitHub Actions builds a 64-bit Windows executable with AutoHotkey v1.1.37.02
-on pushes, pull requests, and manual runs. Download
+when changes reach `main` and when a `v*` version tag is pushed. Pull request
+updates do not trigger builds. Download
 `VolumeConcierge-windows-x64` from the workflow run's **Artifacts** section.
 Push a version tag such as `v1.0.0` to create a GitHub Release with the EXE
 attached:
