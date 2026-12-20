@@ -58,6 +58,8 @@ ToggleRule:
 return
 
 VolumeChanged:
+    if (!GuiReady)
+        return
     id := RegExReplace(A_GuiControl, "\D")
     idx := FindRuleIndex(id)
     if (idx)
@@ -372,8 +374,8 @@ SetControlText(hwnd, text)
 
 HandleSliderScroll(wParam, lParam, msg, hwnd)
 {
-    global Rules
-    if ((wParam & 0xFFFF) != 5 || !lParam)
+    global Rules, GuiReady
+    if (!GuiReady || (wParam & 0xFFFF) != 5 || !lParam)
         return
 
     for index, rule in Rules
@@ -442,8 +444,8 @@ DayMatches(day, dayNum)
 }
 
 BuildGui:
-    Gui, 1:Destroy
     GuiReady := false
+    Gui, 1:Destroy
     Gui, 1:New, -MaximizeBox -MinimizeBox +HwndMainGuiHwnd, Volume Concierge
     Gui, Color, FFFFFF
     Gui, Font, s10, Segoe UI
