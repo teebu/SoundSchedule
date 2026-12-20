@@ -42,8 +42,12 @@ Keep that file beside the script so saved schedules are loaded on the next run.
 - Enable or disable each rule independently. Enabled rules adjust the volume
   when their day and time match; disabled rules are skipped without affecting
   the other schedules.
-- Set each rule's own day (**Every Day**, **Weekdays**, **Weekends**, or a
-  specific day), time, and target volume from 0% to 100%.
+- Choose one day option per rule: **Every Day**, **Weekdays**, **Weekends**, or
+  an individual day from Sunday through Saturday.
+- To cover multiple day options, add a rule for each one. For example, create a
+  **Weekends** rule and a **Monday** rule with the same time and volume. Each
+  rule can still be enabled or disabled independently.
+- Set each rule's time and target volume from 0% to 100%.
 - Remove a rule with **Remove**.
 - The application checks schedules every 15 seconds and applies a matching
   enabled rule once per day.
