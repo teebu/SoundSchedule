@@ -12,6 +12,7 @@ Rules := []
 NextRuleId := 1
 IniPath := A_ScriptDir . "\VolumeConcierge.ini"
 GuiReady := false
+GuiPositionSaved := false
 RulesDirty := false
 
 if (!LoadRules())
@@ -444,6 +445,11 @@ DayMatches(day, dayNum)
 }
 
 BuildGui:
+    if (GuiReady && DllCall("IsWindow", "Ptr", MainGuiHwnd))
+    {
+        WinGetPos, SavedGuiX, SavedGuiY,,, ahk_id %MainGuiHwnd%
+        GuiPositionSaved := true
+    }
     GuiReady := false
     Gui, 1:Destroy
     Gui, 1:New, -MaximizeBox -MinimizeBox +HwndMainGuiHwnd, Volume Concierge
@@ -490,7 +496,10 @@ BuildGui:
     height := y + 30
     if (height < 250)
         height := 250
-    Gui, 1:Show, w820 h%height%
+    if (GuiPositionSaved)
+        Gui, 1:Show, x%SavedGuiX% y%SavedGuiY% w820 h%height%
+    else
+        Gui, 1:Show, w820 h%height%
     GuiReady := true
 return
 
