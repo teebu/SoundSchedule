@@ -1,0 +1,38 @@
+name: Build Windows executable
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+
+      - name: Create build directory
+        run: New-Item -ItemType Directory -Path build -Force | Out-Null
+
+      - name: Compile executable
+        uses: benmusson/ahk2exe-action@d779a7d7b2b3dcb238b8ad8bdbca986cf4f75356
+        with:
+          in: SoundSchedule.ahk
+          out: build/SoundSchedule.exe
+          target: x64
+          compression: none
+          ahk-tag: v1.1.37.02
+          ahk2exe-tag: Ahk2Exe1.1.37.02a2
+          github-token: ${{ github.token }}
+
+      - name: Upload executable
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: SoundSchedule-windows-x64
+          path: build/SoundSchedule.exe
+          if-no-files-found: error
+          retention-days: 14
