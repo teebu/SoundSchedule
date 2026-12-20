@@ -1,0 +1,42 @@
+# SoundSchedule
+
+SoundSchedule is a lightweight Windows utility that automatically adjusts
+system volume on a schedule. It is written in AutoHotkey and stores its rules
+in an INI file beside the script.
+
+## Requirements
+
+- Windows
+- [AutoHotkey v1.1.33](https://www.autohotkey.com/) or later in the v1 series
+
+This script uses AutoHotkey v1 syntax and does not require external libraries.
+
+## Run
+
+1. Install AutoHotkey v1.1.33 or later.
+2. Run `SoundSchedule.ahk`.
+3. Use **Add New Volume Rule** to add a schedule, then choose its day, time,
+   and target volume.
+
+The application starts with two example rules if no settings file exists.
+Rules are saved to `SoundSchedule.ini` in the same folder as the script.
+Keep that file beside the script so saved schedules are loaded on the next run.
+
+## Using the application
+
+- Enable or disable a rule with its checkbox.
+- Choose **Every Day**, **Weekdays**, **Weekends**, or a specific day.
+- Enter a time such as `8:00 PM` and set the target volume from 0% to 100%.
+- Remove a rule with **Remove**.
+- The application checks schedules every 15 seconds and applies a matching
+  enabled rule once per day.
+- Close or hide the window to keep the application in the notification area.
+  Select **Show SoundSchedule** from its tray menu to reopen it.
+- Press **Ctrl+Alt+V** to show the window.
+- Choose **Exit** from the tray menu to quit.
+
+## Configuration
+
+`SoundSchedule.ini` is managed by the application and records each rule's
+enabled state, day, time, volume, and last-applied date. You can delete the
+file to restore the example rules on the next launch.
