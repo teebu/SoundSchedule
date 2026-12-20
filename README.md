@@ -39,9 +39,11 @@ Keep that file beside the script so saved schedules are loaded on the next run.
 
 ## 🎛️ Using the application
 
-- Enable or disable a rule with its checkbox.
-- Choose **Every Day**, **Weekdays**, **Weekends**, or a specific day.
-- Enter a time such as `8:00 PM` and set the target volume from 0% to 100%.
+- Enable or disable each rule independently. Enabled rules adjust the volume
+  when their day and time match; disabled rules are skipped without affecting
+  the other schedules.
+- Set each rule's own day (**Every Day**, **Weekdays**, **Weekends**, or a
+  specific day), time, and target volume from 0% to 100%.
 - Remove a rule with **Remove**.
 - The application checks schedules every 15 seconds and applies a matching
   enabled rule once per day.
@@ -53,5 +55,5 @@ Keep that file beside the script so saved schedules are loaded on the next run.
 ## ⚙️ Configuration
 
 `SoundSchedule.ini` is managed by the application and records each rule's
-enabled state, day, time, volume, and last-applied date. You can delete the
-file to restore the example rules on the next launch.
+own enabled state (`1` or `0`), day, time, volume, and last-applied date. You
+can delete the file to restore the example rules on the next launch.
