@@ -13,6 +13,12 @@ script.
 
 This script uses AutoHotkey v1 syntax and does not require external libraries.
 
+## 🏗️ Build
+
+GitHub Actions builds a 64-bit Windows executable with AutoHotkey v1.1.37.02
+on pushes, pull requests, and manual runs. Download
+`VolumeConcierge-windows-x64` from the workflow run's **Artifacts** section.
+
 ## 🚀 Run
 
 1. Install AutoHotkey v1.1.33 or later.
